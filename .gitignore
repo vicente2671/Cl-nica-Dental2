@@ -1,0 +1,31 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ---- Entorno virtual ----
+venv/
+env/
+.venv/
+ENV/
+
+# ---- Archivos de Django ----
+*.log
+db.sqlite3
+media/
+staticfiles/
+
+# ---- Configuración local ----
+*.env
+.env.local
+.env.*.local
+
+# ---- Archivos de IDE ----
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ---- Otros ----
+*.DS_Store
+Thumbs.db
