@@ -12,6 +12,10 @@ from django.shortcuts import render
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from datetime import datetime, timedelta
+from .models import Prestacion
+from .serializers import PrestacionSerializer
+from .models import Pago
+from .serializers import PagoSerializer
 
 class CitaViewSet(viewsets.ModelViewSet):
     queryset = Cita.objects.all().order_by("fecha_hora")
@@ -59,3 +63,15 @@ class ProfesionalViewSet(viewsets.ModelViewSet):
     queryset = Profesional.objects.all().order_by("nombre")
     serializer_class = ProfesionalSerializer
     permission_classes = [AllowAny]  # público para pruebas
+    
+    
+class PrestacionViewSet(viewsets.ModelViewSet):
+    queryset = Prestacion.objects.all().order_by("nombre")
+    serializer_class = PrestacionSerializer
+    permission_classes = [AllowAny]  # público para pruebas
+    
+    
+class PagoViewSet(viewsets.ModelViewSet):
+    queryset = Pago.objects.all().order_by("-fecha_pago")
+    serializer_class = PagoSerializer
+    permission_classes = [AllowAny]

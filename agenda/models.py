@@ -29,21 +29,44 @@ class Profesional(models.Model):
 from pacientes.models import Paciente
 
 class Cita(models.Model):
+    # lo que ya tenías
     paciente = models.ForeignKey(Paciente, on_delete=models.CASCADE, related_name="citas")
     profesional = models.ForeignKey(Profesional, on_delete=models.CASCADE, related_name="citas")
     box = models.ForeignKey(Box, on_delete=models.CASCADE, related_name="citas")
     fecha_hora = models.DateTimeField()
     estado = models.CharField(
         max_length=20,
-        choices=[
-            ("Programada", "Programada"),
-            ("Confirmada", "Confirmada"),
-            ("Cancelada", "Cancelada")
-        ],
+        choices=[("Programada", "Programada"), ("Confirmada", "Confirmada"), ("Cancelada", "Cancelada")],
         default="Programada"
     )
 
+    # NUEVO
+    prestaciones = models.ManyToManyField("Prestacion", related_name="citas", blank=True)
+
+    def total_prestaciones(self):
+        return sum(p.precio for p in self.prestaciones.all())
+
+
+class Prestacion(models.Model):
+    nombre = models.CharField(max_length=100)
+    precio = models.DecimalField(max_digits=10, decimal_places=2)
+
     def __str__(self):
-        return f"Cita de {self.paciente.nombre} con {self.profesional.nombre} en {self.box} el {self.fecha_hora}"
+        return f"{self.nombre} - ${self.precio}"
 
 
+class Pago(models.Model):
+    cita = models.ForeignKey(Cita, on_delete=models.CASCADE, related_name="pagos")
+    monto = models.DecimalField(max_digits=10, decimal_places=2)
+    metodo = models.CharField(
+        max_length=20,
+        choices=[
+            ("Efectivo", "Efectivo"),
+            ("Tarjeta", "Tarjeta"),
+            ("Transferencia", "Transferencia")
+        ]
+    )
+    fecha_pago = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Pago {self.metodo} de ${self.monto} para cita {self.cita.id}"
