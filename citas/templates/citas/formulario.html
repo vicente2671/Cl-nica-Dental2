@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ modo }} Cita{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{{ modo }} Cita</h1>
+<form method="post" novalidate>
+  {% csrf_token %}
+  <div class="row g-3">
+    <div class="col-md-6">{{ form.paciente.label_tag }} {{ form.paciente }}</div>
+    <div class="col-md-6">{{ form.fecha.label_tag }} {{ form.fecha }}</div>
+    <div class="col-md-6">{{ form.hora.label_tag }} {{ form.hora }}</div>
+    <div class="col-md-6">{{ form.box.label_tag }} {{ form.box }}</div>
+    <div class="col-12">{{ form.tratamiento.label_tag }} {{ form.tratamiento }}</div>
+  </div>
+  <div class="mt-3 d-flex gap-2">
+    <button class="btn btn-success" type="submit">Guardar</button>
+    <a class="btn btn-secondary" href="{% url 'citas:lista' %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

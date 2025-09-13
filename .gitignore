@@ -1,31 +1,41 @@
-# ---- Python ----
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
+*.pyo
+*.pyd
+*.so
 
-# ---- Entorno virtual ----
+# Entornos virtuales
+.venv/
 venv/
 env/
-.venv/
-ENV/
 
-# ---- Archivos de Django ----
-*.log
-db.sqlite3
-media/
-staticfiles/
-
-# ---- Configuración local ----
-*.env
-.env.local
-.env.*.local
-
-# ---- Archivos de IDE ----
+# Sistema / IDE
+.DS_Store
+Thumbs.db
 .vscode/
 .idea/
-*.sublime-project
-*.sublime-workspace
 
-# ---- Otros ----
-*.DS_Store
-Thumbs.db
+# Django
+*.log
+*.pot
+local_settings.py
+
+# Base de datos (recomendado ignorarla)
+db.sqlite3
+*.sqlite3
+
+# Media subida por usuarios
+/media/
+
+# Archivos estáticos generados (si usas collectstatic)
+staticfiles/
+static_root/
+
+# Secretos/variables de entorno
+.env
+*.env
+
+# Coverage / testing
+.coverage
+htmlcov/

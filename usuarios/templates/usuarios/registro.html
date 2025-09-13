@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="max-width:720px">
+  <h3 class="mb-4">Crear cuenta de paciente</h3>
+  <form method="post" class="row g-3">
+    {% csrf_token %}
+    {% if form.errors %}
+      <div class="alert alert-danger">Corrige los errores del formulario.</div>
+    {% endif %}
+
+    <div class="col-md-6">
+      <label class="form-label">Usuario</label>
+      {{ form.username|add_class:"form-control" }}
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Email</label>
+      {{ form.email|add_class:"form-control" }}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Contraseña</label>
+      {{ form.password1|add_class:"form-control" }}
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Repetir contraseña</label>
+      {{ form.password2|add_class:"form-control" }}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Nombre</label>
+      {{ form.nombre|add_class:"form-control" }}
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Apellido</label>
+      {{ form.apellido|add_class:"form-control" }}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">RUT</label>
+      {{ form.rut|add_class:"form-control" }}
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Teléfono</label>
+      {{ form.telefono|add_class:"form-control" }}
+    </div>
+
+    <div class="col-12">
+      <label class="form-label">Dirección</label>
+      {{ form.direccion|add_class:"form-control" }}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Fecha de nacimiento</label>
+      {{ form.fecha_nacimiento|add_class:"form-control" }}
+    </div>
+
+    <div class="col-12">
+      <button class="btn btn-primary">Crear cuenta</button>
+      <a class="btn btn-outline-secondary" href="{% url 'usuarios:login' %}">¿Ya tienes cuenta? Entrar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,7 +1,11 @@
-from rest_framework.routers import DefaultRouter
-from .views import PacienteViewSet
+from django.urls import path
+from . import views
 
-router = DefaultRouter()
-router.register(r'pacientes', PacienteViewSet)
+app_name = 'pacientes'
 
-urlpatterns = router.urls
+urlpatterns = [
+    path('', views.pacientes_lista, name='lista'),
+    path('nuevo/', views.paciente_crear, name='crear'),
+    path('<int:pk>/editar/', views.paciente_editar, name='editar'),
+    path('<int:pk>/eliminar/', views.paciente_eliminar, name='eliminar'),
+]

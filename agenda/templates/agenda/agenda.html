@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Agenda{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h3 class="mb-0">Agenda {% if sucursal %}- {{ sucursal.nombre }}{% endif %}</h3>
+  <form method="get" class="d-flex gap-2">
+    <select name="sucursal" class="form-select" onchange="this.form.submit()">
+      <option value="">Todas las sucursales</option>
+      {% for s in sucursales %}
+        <option value="{{ s.id }}" {% if request.GET.sucursal == s.id|stringformat:'s' %}selected{% endif %}>
+          {{ s.nombre }}
+        </option>
+      {% endfor %}
+    </select>
+    <a class="btn btn-primary" href="{% url 'citas:crear' %}">Nueva cita</a>
+  </form>
+</div>
+
+<div class="row">
+  {% for box, citas in agenda %}
+  <div class="col-12 col-md-6 col-lg-3 mb-3">
+    <div class="card h-100 shadow-sm">
+      <div class="card-header fw-semibold">
+        {{ box.sucursal.codigo }} / {{ box.nombre }}
+      </div>
+      <div class="card-body p-2">
+        {% if citas %}
+          {% for c in citas %}
+            <div class="border rounded p-2 mb-2">
+              <div class="small text-muted">
+                {{ c.hora_inicio }} — {{ c.hora_fin }}
+              </div>
+              <div><strong>{{ c.paciente }}</strong></div>
+              <div class="small">{{ c.profesional.nombre }}</div>
+              <div class="small text-muted">{{ c.get_estado_display }}</div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="text-muted small">Sin citas hoy</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

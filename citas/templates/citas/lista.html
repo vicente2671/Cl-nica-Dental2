@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Gestión de Citas{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+  <!-- Encabezado -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3><i class="bi bi-alarm text-danger"></i> Gestión de Citas</h3>
+    <a href="{% url 'citas:crear' %}" class="btn btn-success">
+      <i class="bi bi-plus-circle"></i> Nueva Cita
+    </a>
+  </div>
+
+  <!-- Filtros -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h6 class="mb-2">Filtrar por estado:</h6>
+      <div class="btn-group" role="group">
+        <a href="?estado=todas" class="btn btn-outline-primary {% if not request.GET.estado or request.GET.estado == 'todas' %}active{% endif %}">Todas</a>
+        <a href="?estado=programada" class="btn btn-outline-info {% if request.GET.estado == 'programada' %}active{% endif %}">Programadas</a>
+        <a href="?estado=confirmada" class="btn btn-outline-success {% if request.GET.estado == 'confirmada' %}active{% endif %}">Confirmadas</a>
+        <a href="?estado=completada" class="btn btn-outline-secondary {% if request.GET.estado == 'completada' %}active{% endif %}">Completadas</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla de citas -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-info text-white fw-bold">
+      Listado de Citas ({{ citas.count }})
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Paciente</th>
+            <th>Profesional</th>
+            <th>Box</th>
+            <th>Estado</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cita in citas %}
+          <tr>
+            <td>{{ cita.fecha|date:"d \\d\\e F \\d\\e Y" }}</td>
+            <td>{{ cita.hora }}</td>
+            <td>{{ cita.paciente.nombre }} {{ cita.paciente.apellido }}</td>
+            <td>{{ cita.profesional }}</td>
+            <td>{{ cita.box }}</td>
+            <td>
+              <span class="badge 
+                {% if cita.estado == 'Programada' %}bg-info
+                {% elif cita.estado == 'Confirmada' %}bg-success
+                {% elif cita.estado == 'Completada' %}bg-secondary
+                {% elif cita.estado == 'Cancelada' %}bg-danger
+                {% else %}bg-dark{% endif %}">
+                {{ cita.estado }}
+              </span>
+            </td>
+            <td class="text-center">
+              <a href="{% url 'citas:editar' cita.id %}" class="btn btn-sm btn-warning">
+                <i class="bi bi-pencil"></i> Editar
+              </a>
+              <a href="{% url 'citas:eliminar' cita.id %}" class="btn btn-sm btn-danger" onclick="return confirm('¿Seguro que deseas eliminar esta cita?');">
+                <i class="bi bi-trash"></i> Eliminar
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7" class="text-center text-muted">No hay citas registradas.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

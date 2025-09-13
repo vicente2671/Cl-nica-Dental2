@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Eliminar Paciente{% endblock %}
+{% block content %}
+<h1>Eliminar Paciente</h1>
+<p>¿Seguro que deseas eliminar a {{ paciente }}?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Confirmar</button>
+</form>
+{% endblock %}
