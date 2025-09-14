@@ -1,0 +1,35 @@
+# Archivos de entorno virtual
+venv/
+.env
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+*.sqlite3
+
+# Archivos de logs
+*.log
+
+# Archivos de compilación
+*.pot
+*.mo
+
+# Archivos de cache de Django
+db.sqlite3-journal
+
+# Archivos de configuración locales
+*.local
+settings_local.py
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos estáticos generados
+staticfiles/
+media/
