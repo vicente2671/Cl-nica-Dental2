@@ -1,30 +1,23 @@
-# agenda/models.py
 from django.db import models
 
-class Sucursal(models.Model):
+class Paciente(models.Model):
+    rut = models.CharField(max_length=12, unique=True)
     nombre = models.CharField(max_length=100)
-    codigo = models.CharField(max_length=20, unique=True)
-    direccion = models.CharField(max_length=255, blank=True)
-    activa = models.BooleanField(default=True)
+    apellido = models.CharField(max_length=100)
+    prevision = models.CharField(max_length=50)
+    telefono = models.CharField(max_length=20)
+    email = models.EmailField(unique=True)
 
     def __str__(self):
-        return f"{self.codigo} - {self.nombre}"
+        return f"{self.nombre} {self.apellido}"
 
-class Box(models.Model):
-    nombre = models.CharField(max_length=50)
-    sucursal = models.ForeignKey(Sucursal, on_delete=models.PROTECT, related_name="boxes")
-    activo = models.BooleanField(default=True)
-
-    class Meta:
-        unique_together = ("sucursal", "nombre")  # no repetir nombre de box dentro de la misma sede
-
-    def __str__(self):
-        return f"{self.sucursal.codigo} / {self.nombre}"
-
-class Profesional(models.Model):
-    nombre = models.CharField(max_length=120)
-    especialidad = models.CharField(max_length=120, blank=True)
-    activo = models.BooleanField(default=True)
+class Cita(models.Model):
+    paciente = models.ForeignKey(Paciente, on_delete=models.CASCADE)
+    sucursal = models.CharField(max_length=100)
+    profesional = models.CharField(max_length=100)
+    especialidad = models.CharField(max_length=100)
+    fecha_hora = models.CharField(max_length=50)  # más adelante podemos cambiarlo a DateTimeField
+    pagada = models.BooleanField(default=False)
 
     def __str__(self):
-        return self.nombre
+        return f"{self.paciente} - {self.especialidad} - {self.fecha_hora}"

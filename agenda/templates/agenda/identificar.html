@@ -1,0 +1,31 @@
+{% extends "agenda/base.html" %}
+{% block title %}Reserva de Hora - Identificación{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center">
+  <div class="card shadow-lg p-4" style="max-width: 450px; width: 100%;">
+    <div class="card-body">
+      <h4 class="card-title text-center mb-4">Identificación del Paciente</h4>
+      <form method="POST">
+        {% csrf_token %}
+        <!-- Campo RUT -->
+        <div class="mb-3">
+          <label for="rut" class="form-label">RUT</label>
+          <input type="text" class="form-control" id="rut" name="rut" placeholder="12345678-9" required>
+        </div>
+
+        <!-- Botón -->
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">Continuar</button>
+        </div>
+      </form>
+
+      <!-- Enlace alternativo -->
+      <p class="text-center mt-3 mb-0">
+        ¿No estás registrado?  
+        <a href="{% url 'registrar_paciente' %}" class="text-decoration-none fw-bold">Registrarse</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

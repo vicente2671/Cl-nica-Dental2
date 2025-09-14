@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Confirmación de Agenda{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center">
+  <div class="card shadow-lg p-4" style="max-width: 600px; width: 100%;">
+    <div class="card-body">
+      <h4 class="card-title text-success mb-4 text-center">Confirmación de Agenda</h4>
+
+      <ul class="list-group mb-4">
+        <li class="list-group-item">
+          <strong>Fecha Agendamiento:</strong> {{ hora }}
+        </li>
+        <li class="list-group-item">
+          <strong>Centro Médico:</strong> {{ sucursal }}
+        </li>
+        <li class="list-group-item">
+          <strong>Profesional:</strong> {{ profesional }}
+        </li>
+        <li class="list-group-item">
+          <strong>Especialidad:</strong> {{ especialidad }}
+        </li>
+      </ul>
+
+      <p class="text-muted">
+        Estimado paciente, con su previsión usted puede realizar la compra de su bono online.
+      </p>
+
+      <div class="d-flex justify-content-between">
+        <a href="{% url 'home' %}" class="btn btn-danger">Salir</a>
+        <a href="{% url 'pagar_cita' paciente_id sucursal profesional hora especialidad %}" class="btn btn-success">Pagar Online</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

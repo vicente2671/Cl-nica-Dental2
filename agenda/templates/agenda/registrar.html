@@ -1,0 +1,51 @@
+{% extends "base.html" %} {# si tu base es global; si está en la app usa "agenda/base.html" #}
+{% block title %}Registro de Paciente{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center">
+  <div class="card shadow-lg p-4" style="max-width: 600px; width: 100%;">
+    <div class="card-body">
+      <h4 class="card-title text-center mb-4">Registro de Paciente</h4>
+      <form method="POST">
+        {% csrf_token %}
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">RUT</label>
+            <input type="text" name="rut" class="form-control" placeholder="12345678-9" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Previsión</label>
+            <select name="prevision" class="form-select">
+              <option value="Fonasa">Fonasa</option>
+              <option value="Isapre">Isapre</option>
+              <option value="Particular">Particular</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Nombre</label>
+            <input type="text" name="nombre" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Apellido</label>
+            <input type="text" name="apellido" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Teléfono</label>
+            <input type="tel" name="telefono" class="form-control" placeholder="+56 9 1234 5678">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" placeholder="correo@ejemplo.com">
+          </div>
+        </div>
+        <div class="d-grid mt-4">
+          <button class="btn btn-primary" type="submit">Registrar</button>
+        </div>
+        <p class="text-center text-muted mt-3 mb-0" style="font-size:.9rem;">
+          Al registrarte aceptas la política de privacidad.
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

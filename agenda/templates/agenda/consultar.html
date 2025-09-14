@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Mis Citas{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="card shadow-lg">
+    <div class="card-header bg-primary text-white text-center">
+      <h4 class="mb-0"><i class="bi bi-calendar-check"></i> Mis Citas</h4>
+    </div>
+    <div class="card-body">
+
+      <!-- Formulario de búsqueda -->
+      <form method="GET" class="row g-3 justify-content-center mb-4">
+        <div class="col-md-6">
+          <input type="text" name="rut" class="form-control"
+                 placeholder="Ingrese su RUT"
+                 value="{{ rut|default_if_none:'' }}">
+        </div>
+        <div class="col-md-2 d-grid">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-search"></i> Buscar
+          </button>
+        </div>
+      </form>
+
+      {% if citas %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Fecha/Hora</th>
+                <th>Sucursal</th>
+                <th>Profesional</th>
+                <th>Especialidad</th>
+                <th class="text-center">Estado</th>
+                <th class="text-center">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in citas %}
+                <tr>
+                  <td>{{ c.fecha_hora }}</td>
+                  <td>{{ c.sucursal }}</td>
+                  <td>{{ c.profesional }}</td>
+                  <td>{{ c.especialidad }}</td>
+                  <td class="text-center">
+                    {% if c.pagada %}
+                      <span class="badge bg-success"><i class="bi bi-check-circle"></i> Pagada</span>
+                    {% else %}
+                      <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-circle"></i> Pendiente</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-center">
+                    <!-- Botón de anular -->
+                    <a href="{% url 'anular_cita' c.id %}" class="btn btn-outline-danger btn-sm me-1">
+                      <i class="bi bi-x-circle"></i> Anular
+                    </a>
+                    <!-- Botón de WhatsApp -->
+                    <a href="https://wa.me/{{ c.paciente.telefono }}?text=Hola%20{{ c.paciente.nombre }},%20le%20recordamos%20su%20cita%20de%20{{ c.especialidad }}%20el%20{{ c.fecha_hora }}%20en%20{{ c.sucursal }}."
+                       target="_blank"
+                       class="btn btn-success btn-sm">
+                       <i class="bi bi-whatsapp"></i> Recordatorio
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% elif rut %}
+        <div class="alert alert-warning text-center">
+          <i class="bi bi-info-circle"></i> No se encontraron citas para el RUT ingresado.
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Pago de Cita{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center">
+  <div class="card shadow-lg p-4" style="max-width: 650px; width: 100%;">
+    <div class="card-body">
+      <h4 class="card-title text-center mb-4">Formulario de Pago</h4>
+
+      <p><strong>Centro Médico:</strong> {{ sucursal }}</p>
+      <p><strong>Profesional:</strong> {{ profesional }}</p>
+      <p><strong>Especialidad:</strong> {{ especialidad }}</p>
+      <p><strong>Fecha y Hora:</strong> {{ hora }}</p>
+
+      <form method="POST">
+        {% csrf_token %}
+        
+        <!-- Método de pago -->
+        <div class="mb-4">
+          <label class="form-label">Seleccione método de pago</label>
+          <select name="metodo_pago" id="metodo_pago" class="form-select" required>
+            <option value="" disabled selected>-- Seleccione --</option>
+            <option value="credito">Tarjeta de Crédito</option>
+            <option value="debito">Tarjeta de Débito</option>
+            <option value="transferencia">Transferencia Bancaria</option>
+            <option value="efectivo">Efectivo en Caja</option>
+          </select>
+        </div>
+
+        <!-- Datos tarjeta (solo si aplica) -->
+        <div id="tarjeta-fields">
+          <div class="mb-3">
+            <label class="form-label">Número de tarjeta</label>
+            <input type="text" class="form-control" name="tarjeta">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nombre en la tarjeta</label>
+            <input type="text" class="form-control" name="nombre">
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Expiración</label>
+              <input type="text" class="form-control" name="expiracion" placeholder="MM/AA">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">CVV</label>
+              <input type="text" class="form-control" name="cvv">
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón confirmar -->
+        <div class="d-grid mt-4">
+          <button type="submit" class="btn btn-success">Confirmar Pago</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Pequeño script para ocultar/mostrar campos de tarjeta -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const metodo = document.getElementById("metodo_pago");
+  const tarjetaFields = document.getElementById("tarjeta-fields");
+
+  metodo.addEventListener("change", function() {
+    if (metodo.value === "credito" || metodo.value === "debito") {
+      tarjetaFields.style.display = "block";
+    } else {
+      tarjetaFields.style.display = "none";
+    }
+  });
+
+  // Ocultar campos al cargar
+  tarjetaFields.style.display = "none";
+});
+</script>
+{% endblock %}

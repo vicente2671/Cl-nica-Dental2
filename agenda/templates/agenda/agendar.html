@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Reserva de Horas{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center">
+  <div class="card shadow-lg p-4" style="max-width: 900px; width: 100%;">
+    <div class="card-body">
+      <h4 class="card-title text-center mb-4">Reserva de Horas</h4>
+
+      <!-- Selección de Especialidad -->
+      <form method="POST" class="mb-4">
+        {% csrf_token %}
+        <div class="row g-3 align-items-center">
+          <div class="col-md-8">
+            <label for="especialidad" class="form-label">Seleccione Especialidad</label>
+            <select id="especialidad" name="especialidad" class="form-select" required>
+              <option value="" disabled {% if not especialidad_seleccionada %}selected{% endif %}>-- Seleccione --</option>
+              {% for esp in especialidades %}
+                <option value="{{ esp }}" {% if esp == especialidad_seleccionada %}selected{% endif %}>
+                  {{ esp }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-4 d-grid">
+            <button type="submit" class="btn btn-primary mt-4">Buscar Horas</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Resultados de horas -->
+      {% if especialidad_seleccionada %}
+        <h5 class="mt-4">Próximas horas disponibles</h5>
+        <div class="table-responsive mt-3">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Sucursal</th>
+                <th>Profesional</th>
+                <th>Próxima Hora</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in citas %}
+                <tr>
+                  <td>{{ c.sucursal }}</td>
+                  <td>{{ c.profesional }}</td>
+                  <td><span class="badge bg-success">{{ c.hora }}</span></td>
+                  <td>
+                    <a href="{% url 'confirmar_cita' paciente_id c.sucursal c.profesional c.hora especialidad_seleccionada %}" class="btn btn-outline-primary btn-sm">
+                      <i class="bi bi-calendar-check"></i> Seleccionar
+                    </a>
+                  </td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="4" class="text-center text-muted">No hay horas disponibles</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
